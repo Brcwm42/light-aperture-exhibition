@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>光隙之間｜IN THE APERTURE — 當代空間光影特展</title>
+  <meta name="description" content="《光隙之間｜IN THE APERTURE》當代空間光影特展互動官網，結合建築採光時刻模擬、展區作品篩選、互動平面圖與線上預約電子票券系統。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!-- Scroll Reading Progress -->
+  <div class="scroll-progress" aria-hidden="true">
+    <div class="scroll-progress__bar" id="scroll-progress"></div>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header" id="site-header">
+    <div class="container site-header__inner">
+      <a href="#hero" class="brand" aria-label="返回首頁">
+        <span class="brand__mark" aria-hidden="true"></span>
+        <span class="brand__text">
+          <span class="brand__zh">光隙之間</span>
+          <span class="brand__en">In the Aperture</span>
+        </span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="主要導覽">
+        <a href="#concept" class="nav-link">策展概念</a>
+        <a href="#gallery" class="nav-link">展區作品</a>
+        <a href="#floorplan" class="nav-link">空間動線</a>
+        <a href="#booking" class="nav-link">線上預約</a>
+        <a href="#info" class="nav-link">參觀資訊</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="切換展館白晝或夜間光影模式" title="切換日夜模式">
+          <svg id="theme-icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+          <svg id="theme-icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none;">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+        </button>
+
+        <button type="button" class="pass-btn" id="open-pass-btn" aria-label="開啟我的看展護照">
+          <span class="pass-btn__label">我的護照</span>
+          <span class="pass-badge" id="pass-badge">0</span>
+        </button>
+
+        <button type="button" class="hamburger-btn" id="hamburger-btn" aria-label="開啟手機選單" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-nav" id="mobile-nav" aria-hidden="true">
+    <div class="mobile-nav__backdrop" id="mobile-nav-backdrop"></div>
+    <div class="mobile-nav__panel" role="dialog" aria-label="行動版導覽選單">
+      <div>
+        <div class="mobile-nav__head">
+          <span class="brand__zh">光隙之間</span>
+          <button type="button" class="icon-btn" id="mobile-nav-close" aria-label="關閉選單">×</button>
+        </div>
+        <nav class="mobile-nav__links">
+          <a href="#concept" class="mobile-nav-link">策展概念 <span>01</span></a>
+          <a href="#gallery" class="mobile-nav-link">展區作品 <span>02</span></a>
+          <a href="#floorplan" class="mobile-nav-link">空間動線 <span>03</span></a>
+          <a href="#booking" class="mobile-nav-link">線上預約 <span>04</span></a>
+          <a href="#info" class="mobile-nav-link">參觀資訊 <span>05</span></a>
+        </nav>
+      </div>
+      <div>
+        <button type="button" class="btn btn--primary btn--full" id="mobile-open-pass">開啟我的看展護照</button>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <!-- 1. Hero Section -->
+    <section class="hero" id="hero" data-mood="dusk">
+      <canvas class="hero__canvas" id="hero-light-canvas" aria-hidden="true"></canvas>
+      <div class="hero__grid-overlay" aria-hidden="true"></div>
+
+      <div class="container hero__inner">
+        <div class="hero__copy">
+          <div class="hero__meta hero-anim">
+            <span>2026.11.01 — 2027.02.28</span>
+            <span class="hero__meta-dot" aria-hidden="true"></span>
+            <span>台北當代空間光影館</span>
+          </div>
+          <p class="hero__en hero-anim">In the Aperture</p>
+          <h1 class="hero__title hero-anim">光隙之間</h1>
+          <p class="hero__subtitle hero-anim">
+            當光穿過建築的狹縫、水晶稜鏡、靜波水面與手工和紙，時間便有了形狀。
+            這是一場結合空間光影作品探索、即時採光模擬與線上預約導覽的當代策展體驗。
+          </p>
+
+          <div class="hero__ctas hero-anim">
+            <a href="#booking" class="btn btn--primary">立即預約看展</a>
+            <a href="#gallery" class="btn btn--secondary">探索展區作品</a>
+          </div>
+
+          <div class="mood-switcher hero-anim" role="group" aria-label="切換主視覺光譜氛圍">
+            <span class="mood-switcher__label">光譜氛圍</span>
+            <button type="button" class="mood-btn" data-mood="morning">晨曦</button>
+            <button type="button" class="mood-btn is-active" data-mood="dusk">暮光</button>
+            <button type="button" class="mood-btn" data-mood="night">夜影</button>
+          </div>
+        </div>
+
+        <div class="hero__aside hero-anim">
+          <figure class="hero-frame" data-parallax="0.06">
+            <div class="hero-frame__img-wrap">
+              <img src="assets/images/artwork-01-corridor.jpg" alt="清水模與洞石長廊中灑入的暖琥珀斜射光影" loading="eager">
+            </div>
+            <figcaption class="hero-frame__caption">
+              <strong>斜光縫隙 III — 林致遠</strong>
+              <span>A 區｜15:30 黃金時刻</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="hero__footer">
+        <div class="container hero__stats">
+          <div class="hero-stat">
+            <span class="hero-stat__num">06</span>
+            <span class="hero-stat__label">件空間光影代表作</span>
+          </div>
+          <div class="hero-stat">
+            <span class="hero-stat__num">05</span>
+            <span class="hero-stat__label">座跨尺度策展空間</span>
+          </div>
+          <div class="hero-stat">
+            <span class="hero-stat__num">75+</span>
+            <span class="hero-stat__label">分鐘建議沉浸觀展</span>
+          </div>
+          <a href="#concept" class="scroll-cue">
+            <span>Scroll to Explore</span>
+            <span class="scroll-cue__line" aria-hidden="true"></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Concept & Daylight Aperture Simulator -->
+    <section class="section" id="concept">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="eyebrow">01 / Curatorial Concept</div>
+            <h2 class="section-title">光並非裝飾，<br>而是塑造空間的第一種材料</h2>
+          </div>
+          <p class="section-lead">
+            《光隙之間》邀請建築師、光學藝術家與造紙匠師，透過最小限度的開窗與自然折射，引導觀者放慢步伐，重新閱讀都市裡被忽略的光影尺度。
+          </p>
+        </div>
+
+        <div class="narrative-grid">
+          <article class="narrative-card reveal-item">
+            <span class="narrative-card__index">I</span>
+            <h3>切口與時間</h3>
+            <p>一道 18 公分的狹長開窗，就能把抽象的流逝時間轉譯為牆面上精準移動的琥珀色尺規。</p>
+          </article>
+          <article class="narrative-card reveal-item">
+            <span class="narrative-card__index">II</span>
+            <h3>折射與倒置</h3>
+            <p>透過水晶稜鏡與淺層玄武岩水鏡，光線被拆解成極為克制的冷暖光譜，並倒映於安靜的天花板。</p>
+          </article>
+          <article class="narrative-card reveal-item">
+            <span class="narrative-card__index">III</span>
+            <h3>陰翳與共鳴</h3>
+            <p>在手工和紙與拉絲黃銅構築的低對比空間裡，視覺、重力與微聲響共同形成平靜的當代庇護所。</p>
+          </article>
+        </div>
+
+        <!-- Core Interactive Feature: Daylight Aperture Simulator -->
+        <div class="simulator reveal-item" id="aperture-simulator">
+          <div class="simulator__head">
+            <div>
+              <div class="eyebrow">Interactive Study</div>
+              <h3>建築採光時刻模擬器</h3>
+            </div>
+            <div class="simulator__presets" role="group" aria-label="快速切換展館時段">
+              <button type="button" class="preset-pill" data-hour="8.5">08:30 晨曦</button>
+              <button type="button" class="preset-pill" data-hour="10.5">10:30 晨光</button>
+              <button type="button" class="preset-pill" data-hour="13.0">13:00 頂光</button>
+              <button type="button" class="preset-pill is-active" data-hour="16.0">16:00 斜光</button>
+              <button type="button" class="preset-pill" data-hour="19.0">19:00 夜影</button>
+            </div>
+          </div>
+
+          <div class="simulator__stage">
+            <svg class="simulator__svg" viewBox="0 0 960 360" role="img" aria-label="美術館展廳剖面採光角度即時模擬圖">
+              <defs>
+                <linearGradient id="sim-sky-grad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" id="sim-sky-stop-1" stop-color="#D7C7B2"/>
+                  <stop offset="100%" id="sim-sky-stop-2" stop-color="#EFE7DB"/>
+                </linearGradient>
+                <linearGradient id="sim-beam-grad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" id="sim-beam-stop-1" stop-color="#E5A663" stop-opacity="0.72"/>
+                  <stop offset="100%" id="sim-beam-stop-2" stop-color="#E5A663" stop-opacity="0.08"/>
+                </linearGradient>
+                <linearGradient id="sim-floor-grad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#D8D2C6"/>
+                  <stop offset="100%" stop-color="#C8C0B2"/>
+                </linearGradient>
+              </defs>
+
+              <rect x="0" y="0" width="960" height="360" fill="url(#sim-sky-grad)"/>
+              <circle id="sim-sun-orb" cx="760" cy="70" r="24" fill="#F2B872" opacity="0.85"/>
+
+              <rect x="0" y="0" width="120" height="360" fill="#23221F"/>
+              <rect x="840" y="0" width="120" height="360" fill="#23221F"/>
+              <rect x="120" y="0" width="290" height="58" fill="#2B2A26"/>
+              <rect x="550" y="0" width="290" height="58" fill="#2B2A26"/>
+              <rect x="410" y="52" width="140" height="6" fill="#B87A3D" opacity="0.65"/>
+
+              <rect id="sim-room-bg" x="120" y="58" width="720" height="232" fill="#ECE8DF"/>
+              <line x1="300" y1="58" x2="300" y2="290" stroke="#D5CFC3" stroke-width="1"/>
+              <line x1="480" y1="58" x2="480" y2="290" stroke="#D5CFC3" stroke-width="1"/>
+              <line x1="660" y1="58" x2="660" y2="290" stroke="#D5CFC3" stroke-width="1"/>
+              <line x1="120" y1="174" x2="840" y2="174" stroke="#D5CFC3" stroke-width="1"/>
+
+              <rect x="120" y="290" width="720" height="70" fill="url(#sim-floor-grad)"/>
+
+              <polygon id="sim-beam" points="410,58 550,58 370,290 190,290" fill="url(#sim-beam-grad)"/>
+              <line id="sim-floor-patch" x1="190" y1="291" x2="370" y2="291" stroke="#E5A663" stroke-width="6" stroke-linecap="round" opacity="0.78"/>
+
+              <rect x="430" y="274" width="100" height="10" rx="1" fill="#5D5951"/>
+              <rect x="442" y="284" width="8" height="12" fill="#46433D"/>
+              <rect x="510" y="284" width="8" height="12" fill="#46433D"/>
+
+              <g transform="translate(615, 224)" fill="#2F2E2A" opacity="0.88">
+                <circle cx="0" cy="0" r="8"/>
+                <path d="M-8,12 C-8,9 8,9 8,12 L10,44 L6,44 L5,68 L-5,68 L-6,44 L-10,44 Z"/>
+              </g>
+
+              <polygon id="sim-night-spot" points="472,58 488,58 575,290 385,290" fill="#D7A162" opacity="0"/>
+
+              <text x="480" y="34" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#F2EFE9" opacity="0.82">APERTURE 3.4m</text>
+              <text x="142" y="330" font-family="JetBrains Mono, monospace" font-size="11" fill="#5E5C56">SECTION A—A'</text>
+              <text id="sim-angle-label" x="818" y="330" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="11" fill="#5E5C56">ALTITUDE 28°</text>
+            </svg>
+          </div>
+
+          <div class="simulator__controls">
+            <div class="range-wrap">
+              <div class="range-label-row">
+                <span class="range-time" id="sim-time-display">16:00</span>
+                <span class="range-phase" id="sim-phase-display">暖琥珀斜光時刻</span>
+              </div>
+              <input
+                type="range"
+                id="sim-hour-slider"
+                class="aperture-slider"
+                min="6"
+                max="20"
+                step="0.25"
+                value="16"
+                aria-label="拖曳時間軸模擬展館從清晨六點至晚間八點的採光變化"
+              >
+              <div class="range-ticks" aria-hidden="true">
+                <span>06:00</span>
+                <span>10:00</span>
+                <span>13:00</span>
+                <span>16:30</span>
+                <span>20:00</span>
+              </div>
+            </div>
+
+            <div class="sim-metrics">
+              <div class="sim-metric">
+                <div class="sim-metric__label">色溫 Kelvin</div>
+                <div class="sim-metric__val" id="sim-kelvin">3600 K</div>
+              </div>
+              <div class="sim-metric">
+                <div class="sim-metric__label">入射仰角</div>
+                <div class="sim-metric__val" id="sim-altitude">28°</div>
+              </div>
+              <div class="sim-metric">
+                <div class="sim-metric__label">推薦展區</div>
+                <div class="sim-metric__val" id="sim-zone-rec">A 區光廊</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="sim-description">
+            <p id="sim-desc-text">午後斜射陽光以低角度切入狹縫長廊，暖琥珀色光帶沿著洞石與清水模牆面拉長，最適合預約 15:30「斜光場」細看光影邊緣。</p>
+            <button type="button" class="btn btn--amber btn--sm" id="sim-book-slot-btn">帶入此推薦時段預約</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Gallery & Filter Section -->
+    <section class="section section--alt" id="gallery">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="eyebrow">02 / Featured Works</div>
+            <h2 class="section-title">展區作品與光影典藏</h2>
+          </div>
+          <p class="section-lead">
+            點擊任意作品可開啟高解析度導覽視窗，體驗三段式語音導覽逐字稿、撰寫個人觀展筆記，並收藏至你的看展護照清單。
+          </p>
+        </div>
+
+        <div class="gallery-toolbar">
+          <div class="filter-pills" id="gallery-filters" role="group" aria-label="依展區篩選作品">
+            <button type="button" class="filter-pill is-active" data-zone="ALL">全部作品</button>
+            <button type="button" class="filter-pill" data-zone="A">A 區建築光廊</button>
+            <button type="button" class="filter-pill" data-zone="B">B 區折射水鏡</button>
+            <button type="button" class="filter-pill" data-zone="C">C 區聲光裝置</button>
+            <button type="button" class="filter-pill" data-zone="D">D 區紙影劇場</button>
+            <button type="button" class="filter-pill" data-zone="S">S 區中庭</button>
+          </div>
+
+          <div class="search-box">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"/>
+              <path d="M21 21l-4.35-4.35"/>
+            </svg>
+            <input type="search" id="gallery-search" placeholder="搜尋作品、藝術家或媒材…" aria-label="搜尋作品、藝術家或媒材">
+            <button type="button" class="search-box__clear" id="gallery-search-clear" aria-label="清除搜尋關鍵字">×</button>
+          </div>
+        </div>
+
+        <div class="gallery-status">
+          <span id="gallery-count">顯示 6 / 6 件作品</span>
+          <button type="button" class="btn btn--ghost btn--sm" id="gallery-reset-btn" style="display:none;">重設篩選條件</button>
+        </div>
+
+        <div class="gallery-grid" id="gallery-grid"></div>
+      </div>
+    </section>
+
+    <!-- 4. Interactive Floorplan & Events Timeline -->
+    <section class="section" id="floorplan">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="eyebrow">03 / Spatial Route & Program</div>
+            <h2 class="section-title">互動空間動線與特展時間軸</h2>
+          </div>
+          <p class="section-lead">
+            點選左側展館平面圖上的任一展區，即可查看即時空間特色、最佳觀展時段與人流狀態，並快速開啟該區收錄作品。
+          </p>
+        </div>
+
+        <div class="floorplan-layout">
+          <div class="floorplan-map-card reveal-item">
+            <div class="floorplan-map-head">
+              <strong>台北當代空間光影館｜1F–2F 策展平面圖</strong>
+              <span>點擊展區切換說明</span>
+            </div>
+
+            <svg class="floorplan-svg" viewBox="0 0 680 390" role="group" aria-label="展館互動空間平面圖">
+              <rect x="20" y="20" width="640" height="350" rx="8" fill="none" stroke="var(--line-strong)" stroke-width="1.5"/>
+              <path d="M90,340 L90,260 L145,260 L145,140 L270,140 L435,140 L435,270 L545,270 L545,140" fill="none" stroke="var(--accent-amber)" stroke-width="2" stroke-dasharray="6 6" opacity="0.72"/>
+
+              <g>
+                <rect x="50" y="346" width="80" height="22" rx="11" fill="var(--accent-amber)"/>
+                <text x="90" y="361" text-anchor="middle" font-family="Noto Sans TC, sans-serif" font-size="11" fill="#FCFBF8">主入口 ↗</text>
+              </g>
+
+              <g class="map-zone is-active" data-zone-id="A" tabindex="0" role="button" aria-label="選擇 A 區建築光廊">
+                <rect class="zone-rect" x="48" y="64" width="160" height="224" rx="6"/>
+                <text class="zone-code" x="68" y="108">A</text>
+                <text class="zone-name" x="68" y="138">建築光廊</text>
+                <text class="zone-sub" x="68" y="158">1F ・ 142 m²</text>
+                <text class="zone-sub" x="68" y="266">作品 01 斜光縫隙 III</text>
+              </g>
+
+              <g class="map-zone" data-zone-id="B" tabindex="0" role="button" aria-label="選擇 B 區折射水鏡">
+                <rect class="zone-rect" x="228" y="64" width="212" height="148" rx="6"/>
+                <text class="zone-code" x="248" y="108">B</text>
+                <text class="zone-name" x="248" y="138">折射水鏡</text>
+                <text class="zone-sub" x="248" y="158">1F 中央廳 ・ 268 m²</text>
+                <text class="zone-sub" x="248" y="192">作品 02 / 03</text>
+              </g>
+
+              <g class="map-zone" data-zone-id="S" tabindex="0" role="button" aria-label="選擇 S 區光影中庭與服務">
+                <rect class="zone-rect" x="228" y="232" width="212" height="106" rx="6"/>
+                <circle cx="394" cy="285" r="30" fill="none" stroke="var(--accent-amber)" stroke-width="1.4" stroke-dasharray="3 3"/>
+                <text class="zone-code" x="248" y="274">S</text>
+                <text class="zone-name" x="248" y="302">光影中庭與服務</text>
+                <text class="zone-sub" x="248" y="322">圓洞天窗・導覽台</text>
+              </g>
+
+              <g class="map-zone" data-zone-id="C" tabindex="0" role="button" aria-label="選擇 C 區聲光裝置">
+                <rect class="zone-rect" x="460" y="64" width="172" height="148" rx="6"/>
+                <text class="zone-code" x="480" y="108">C</text>
+                <text class="zone-name" x="480" y="138">聲光裝置</text>
+                <text class="zone-sub" x="480" y="158">挑高 8.5m ・ 195 m²</text>
+                <text class="zone-sub" x="480" y="192">作品 04 衡光擺動</text>
+              </g>
+
+              <g class="map-zone" data-zone-id="D" tabindex="0" role="button" aria-label="選擇 D 區紙影劇場">
+                <rect class="zone-rect" x="460" y="232" width="172" height="106" rx="6"/>
+                <text class="zone-code" x="480" y="274">D</text>
+                <text class="zone-name" x="480" y="302">紙影劇場（2F）</text>
+                <text class="zone-sub" x="480" y="322">作品 05 摺光紙亭</text>
+              </g>
+            </svg>
+
+            <div class="floorplan-legend">
+              <span class="legend-item"><span class="legend-dot"></span>目前選取展區</span>
+              <span class="legend-item"><span class="legend-dot--route"></span>建議觀展動線（約 80 分鐘）</span>
+            </div>
+          </div>
+
+          <aside class="zone-detail-card reveal-item" id="zone-detail-card" aria-live="polite"></aside>
+        </div>
+
+        <!-- Program Timeline with Category Tabs -->
+        <div class="timeline-block reveal-item">
+          <div class="timeline-head">
+            <div>
+              <div class="eyebrow">Public Program</div>
+              <h3>特展講座與限定光影活動</h3>
+            </div>
+            <div class="tabs-bar" id="event-tabs" role="tablist" aria-label="活動類型切換">
+              <button type="button" class="tab-btn is-active" data-category="talks" role="tab" aria-selected="true">策展講座</button>
+              <button type="button" class="tab-btn" data-category="workshops" role="tab" aria-selected="false">光影工作坊</button>
+              <button type="button" class="tab-btn" data-category="night" role="tab" aria-selected="false">夜間限定場</button>
+            </div>
+          </div>
+          <div class="timeline-list" id="timeline-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Online Reservation & E-Ticket Section -->
+    <section class="section section--alt" id="booking">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="eyebrow">04 / Reservation</div>
+            <h2 class="section-title">線上預約與電子票券</h2>
+          </div>
+          <p class="section-lead">
+            依光影最佳狀態分時段控管觀展人數。完成填寫後將立即產生專屬電子入場票券，並永久保存於您的「我的護照」中供隨時修改或取消。
+          </p>
+        </div>
+
+        <div class="booking-layout">
+          <form class="booking-form-card" id="booking-form" novalidate>
+            <div class="booking-step">
+              <h3 class="step-title"><span class="step-num">1</span>選擇觀展日期（已自動略過週一休館）</h3>
+              <div class="date-grid" id="booking-dates"></div>
+            </div>
+
+            <div class="booking-step">
+              <h3 class="step-title"><span class="step-num">2</span>選擇入館光影時段</h3>
+              <div class="slot-grid" id="booking-slots"></div>
+            </div>
+
+            <div class="booking-step">
+              <h3 class="step-title"><span class="step-num">3</span>選擇票種與張數（單筆上限 8 張）</h3>
+              <div id="booking-tickets"></div>
+            </div>
+
+            <div class="booking-step">
+              <h3 class="step-title"><span class="step-num">4</span>填寫預約聯絡資訊</h3>
+              <div class="form-global-error" id="booking-global-error" role="alert"></div>
+              <div class="form-grid">
+                <div class="field" id="field-name">
+                  <label for="booking-name">聯絡人姓名<em>*</em></label>
+                  <input type="text" id="booking-name" name="name" placeholder="請輸入真實姓名" autocomplete="name">
+                  <span class="field-error" id="error-name"></span>
+                </div>
+                <div class="field" id="field-phone">
+                  <label for="booking-phone">手機號碼<em>*</em></label>
+                  <input type="tel" id="booking-phone" name="phone" placeholder="例如：0912-345-678" autocomplete="tel">
+                  <span class="field-error" id="error-phone"></span>
+                </div>
+                <div class="field field--full" id="field-email">
+                  <label for="booking-email">電子信箱（接收電子票號）<em>*</em></label>
+                  <input type="email" id="booking-email" name="email" placeholder="example@domain.com" autocomplete="email">
+                  <span class="field-error" id="error-email"></span>
+                </div>
+                <div class="field field--full">
+                  <label for="booking-note">預約備註／參加活動場次（選填）</label>
+                  <textarea id="booking-note" name="note" rows="2" placeholder="例如：需要無障礙動線協助、同行輪椅或想保留特定講座名額…"></textarea>
+                </div>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn--primary btn--full" id="booking-submit-btn">確認預約並產生電子票券</button>
+          </form>
+
+          <aside class="booking-summary" aria-label="預約摘要">
+            <div class="summary-title">
+              <span>預約摘要</span>
+              <span class="eyebrow" style="margin:0;">LIVE</span>
+            </div>
+            <div class="summary-list">
+              <div class="summary-row">
+                <span>展覽名稱</span>
+                <strong>光隙之間特展</strong>
+              </div>
+              <div class="summary-row">
+                <span>預約日期</span>
+                <strong id="summary-date">—</strong>
+              </div>
+              <div class="summary-row">
+                <span>入館時段</span>
+                <strong id="summary-slot">—</strong>
+              </div>
+              <div class="summary-row">
+                <span>票種明細</span>
+                <strong id="summary-tickets">尚未選擇</strong>
+              </div>
+              <div class="summary-row">
+                <span>預約人數</span>
+                <strong id="summary-count">0 位</strong>
+              </div>
+              <div class="summary-row">
+                <span>時段剩餘名額</span>
+                <strong id="summary-remaining">—</strong>
+              </div>
+            </div>
+            <div class="summary-total">
+              <span>預估總金額</span>
+              <strong id="summary-total">NT$ 0</strong>
+            </div>
+            <button type="button" class="btn btn--secondary btn--full btn--sm" id="summary-open-pass">管理既有預約紀錄</button>
+            <p class="summary-note">
+              ＊此預約系統採純前端本地儲存展示（localStorage），不涉及真實扣款，重新整理網頁後預約紀錄與票券仍會完整保留。
+            </p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Visit Info, Transit & FAQ -->
+    <section class="section" id="info">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="eyebrow">05 / Visit Information</div>
+            <h2 class="section-title">參觀資訊與常見問題</h2>
+          </div>
+          <p class="section-lead">
+            開館時間為週二至週日 10:00 — 20:00，週一固定進行光學儀器校正休館。
+          </p>
+        </div>
+
+        <div class="info-grid">
+          <div class="info-card reveal-item">
+            <h3>展館基本資訊</h3>
+            <dl class="info-dl">
+              <div>
+                <dt>EXHIBITION DATES</dt>
+                <dd>2026 年 11 月 01 日 — 2027 年 02 月 28 日</dd>
+              </div>
+              <div>
+                <dt>OPENING HOURS</dt>
+                <dd>週二至週日 10:00 — 20:00（19:15 停止入場｜每週一休館）</dd>
+              </div>
+              <div>
+                <dt>LOCATION</dt>
+                <dd>台北當代空間光影館（台北市中正區新生南路一段 108 號）</dd>
+              </div>
+              <div>
+                <dt>CONTACT & ACCESSIBILITY</dt>
+                <dd>服務專線：(02) 2391-0820｜全館提供無障礙電梯、輪椅借用與低刺激休憩席</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="info-card reveal-item">
+            <h3>交通指引</h3>
+            <div class="tabs-bar" id="transit-tabs" role="tablist" aria-label="交通方式切換"></div>
+            <div class="transit-panel" id="transit-panel" aria-live="polite"></div>
+          </div>
+        </div>
+
+        <div class="faq-wrap reveal-item">
+          <h3>常見問題 FAQ</h3>
+          <div class="faq-list" id="faq-list"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <div class="brand">
+          <span class="brand__mark" aria-hidden="true"></span>
+          <span class="brand__text">
+            <span class="brand__zh">光隙之間</span>
+            <span class="brand__en">In the Aperture</span>
+          </span>
+        </div>
+        <p>《光隙之間｜當代空間光影特展》互動策展官網與線上預約系統。本網站為《網頁互動特效設計》期末專題作品，所有影像皆為原創生成展示素材。</p>
+      </div>
+      <div class="footer-meta">
+        <span>© 2026 Taipei Aperture Pavilion</span>
+        <button type="button" class="btn btn--secondary btn--sm" id="back-to-top">返回頂部 ↑</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Artwork Detail Lightbox Modal -->
+  <div class="modal" id="artwork-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
+    <div class="modal__backdrop" data-close-modal="artwork-modal"></div>
+    <div class="modal__dialog">
+      <button type="button" class="modal__close" data-close-modal="artwork-modal" aria-label="關閉作品視窗">×</button>
+      <div class="lightbox-body">
+        <div class="lightbox-visual">
+          <div class="lightbox-img-wrap">
+            <img id="lightbox-img" src="" alt="">
+          </div>
+          <div class="lightbox-nav">
+            <button type="button" class="btn btn--secondary btn--sm" id="lightbox-prev">← 上一件</button>
+            <span id="lightbox-counter" style="font-family:var(--font-mono);font-size:12px;color:var(--ink-muted);">01 / 06</span>
+            <button type="button" class="btn btn--secondary btn--sm" id="lightbox-next">下一件 →</button>
+          </div>
+        </div>
+
+        <div class="lightbox-content">
+          <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;">
+            <div>
+              <h2 class="lightbox-title" id="lightbox-title">作品名稱</h2>
+              <p class="lightbox-subtitle" id="lightbox-subtitle">Subtitle</p>
+            </div>
+            <button type="button" class="btn btn--secondary btn--sm" id="lightbox-bookmark-btn">☆ 收藏</button>
+          </div>
+
+          <div class="lightbox-specs" id="lightbox-specs"></div>
+
+          <p id="lightbox-note-curatorial" style="margin:0;font-size:14.5px;color:var(--ink-secondary);"></p>
+
+          <div class="lightbox-tip" id="lightbox-tip"></div>
+
+          <!-- Audio Guide Simulator -->
+          <div class="audio-guide">
+            <div class="audio-guide__head">
+              <strong style="font-size:13.5px;">互動語音導覽逐字稿</strong>
+              <div class="audio-guide__controls">
+                <button type="button" class="btn btn--ghost btn--sm" id="audio-sound-toggle" title="切換柔和環境共鳴音效">音效：開</button>
+                <button type="button" class="audio-play-btn" id="audio-play-btn">▶ 播放導覽</button>
+              </div>
+            </div>
+            <div class="audio-bar">
+              <div class="audio-bar__fill" id="audio-bar-fill"></div>
+            </div>
+            <div class="audio-steps" id="audio-steps"></div>
+          </div>
+
+          <!-- Personal Visit Note -->
+          <div class="note-box">
+            <label for="lightbox-user-note" style="font-size:13px;font-weight:500;">我的觀展筆記（自動保存於本機）</label>
+            <textarea id="lightbox-user-note" placeholder="寫下你對這件作品光影、材質或拍攝角度的觀察…"></textarea>
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span id="lightbox-note-status" style="font-size:12px;color:var(--ink-muted);">尚未輸入筆記</span>
+              <button type="button" class="btn btn--primary btn--sm" id="lightbox-save-note">儲存筆記</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Electronic Ticket Modal -->
+  <div class="modal" id="ticket-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="ticket-modal-heading">
+    <div class="modal__backdrop" data-close-modal="ticket-modal"></div>
+    <div class="modal__dialog modal__dialog--ticket">
+      <button type="button" class="modal__close" data-close-modal="ticket-modal" aria-label="關閉電子票券視窗">×</button>
+      <div class="ticket-modal-body">
+        <div class="eyebrow">E-Ticket Confirmed</div>
+        <h2 id="ticket-modal-heading" style="margin:0 0 16px;font-family:var(--font-serif);font-size:24px;font-weight:500;">預約成功｜您的電子入場憑證</h2>
+
+        <div class="museum-ticket" id="ticket-preview-card"></div>
+
+        <div class="ticket-actions">
+          <button type="button" class="btn btn--secondary btn--sm" id="ticket-copy-btn">複製票號</button>
+          <button type="button" class="btn btn--amber btn--sm" id="ticket-download-btn">下載票券憑證 (.txt)</button>
+          <button type="button" class="btn btn--primary btn--sm" id="ticket-view-pass-btn">前往我的護照</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- My Pass Drawer -->
+  <div class="drawer" id="pass-drawer" aria-hidden="true">
+    <div class="drawer__backdrop" id="pass-drawer-backdrop"></div>
+    <aside class="drawer__panel" role="dialog" aria-modal="true" aria-label="我的看展護照">
+      <div class="drawer__head">
+        <h2>我的看展護照</h2>
+        <button type="button" class="icon-btn" id="pass-drawer-close" aria-label="關閉看展護照">×</button>
+      </div>
+      <div class="drawer__tabs" role="tablist">
+        <button type="button" class="drawer-tab is-active" data-pass-tab="bookings" role="tab" aria-selected="true">預約票券 (<span id="tab-count-bookings">0</span>)</button>
+        <button type="button" class="drawer-tab" data-pass-tab="bookmarks" role="tab" aria-selected="false">策展清單 (<span id="tab-count-bookmarks">0</span>)</button>
+      </div>
+      <div class="drawer__body" id="pass-drawer-body"></div>
+    </aside>
+  </div>
+
+  <!-- Toast Notifications -->
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <!-- CDN Libraries with graceful fallback if offline -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+
+  <!-- Local App Scripts (Ordered, non-module for file:// compatibility) -->
+  <script src="js/data.js" defer></script>
+  <script src="js/three-hero.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>
